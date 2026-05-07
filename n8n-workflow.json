@@ -1,0 +1,78 @@
+# Configuration for n8n webhooks integration
+# Place this in your n8n instance to handle ChatBot escalations
+
+{
+  "name": "ChatBot Escalation Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "chatbot/escalate",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://your-supabase.supabase.co/rest/v1/escalations",
+        "authentication": "genericCredentialType",
+        "genericCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{env['SUPABASE_SERVICE_KEY']}}"
+            },
+            {
+              "name": "apikey",
+              "value": "={{env['SUPABASE_SERVICE_KEY']}}"
+            }
+          ]
+        },
+        "method": "POST",
+        "body": "={\"conversation_id\": $json.conversation_id, \"reason\": $json.reason, \"priority\": $json.priority, \"status\": \"pending\", \"created_at\": new Date().toISOString()}",
+        "options": {}
+      },
+      "name": "Save to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "End",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [750, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Save to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Supabase": {
+      "main": [
+        [
+          {
+            "node": "End",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

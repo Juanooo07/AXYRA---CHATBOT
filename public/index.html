@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBot Multitenant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Bienvenido a ChatBot Multitenant</h1>
+      <p>Prueba el sistema con registro, login y administración básica de tenant.</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Comenzar</h2>
+        <p>Regístrate como nuevo administrador o inicia sesión si ya tienes una cuenta.</p>
+        <div class="actions">
+          <a class="button" href="/register">Registro</a>
+          <a class="button button-secondary" href="/login">Login</a>
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <h3>Cómo probar</h3>
+        <ol>
+          <li>Registra un usuario con email y contraseña.</li>
+          <li>Inicia sesión para recibir el token JWT.</li>
+          <li>Usa la ruta <code>/auth/me</code> si quieres validar el token.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
